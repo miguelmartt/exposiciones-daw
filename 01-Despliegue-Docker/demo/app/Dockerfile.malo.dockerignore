@@ -1,0 +1,3 @@
+# Ignore propio del Dockerfile.malo (Docker lo usa en lugar del .dockerignore).
+# Solo excluye node_modules, así que el .env SÍ entra en la imagen: es el fallo que enseñamos.
+node_modules

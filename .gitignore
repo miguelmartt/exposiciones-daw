@@ -1,0 +1,11 @@
+# Dependencias y compilados de las demos
+node_modules/
+dist/
+vendor/
+
+# Archivos temporales de Office y del sistema
+~$*
+*.tmp
+desktop.ini
+Thumbs.db
+.DS_Store

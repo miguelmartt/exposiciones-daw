@@ -1,0 +1,6 @@
+# Lo que NUNCA entra en la imagen buena
+.env
+node_modules
+dist
+Dockerfile*
+*.md
