@@ -6,7 +6,7 @@ Las tres *master class* del curso 26/27. Cada una dura una hora: unos 25 minutos
 |---|---|---|---|
 | [`01-Despliegue-Docker`](01-Despliegue-Docker) | Despliegue de Aplicaciones Web (RA1) | Tema 3 · Empaquetado inmutable y contenerización segura con Docker, Podman o Ansible | ✅ Lista |
 | [`02-Interfaces-CSS`](02-Interfaces-CSS) | Diseño de Interfaces Web (RA2) | Tema 2 · Arquitectura CSS avanzada: cascada moderna (`@layer`), especificidad y Sass | ✅ Lista |
-| [`03-Servidor-Frameworks`](03-Servidor-Frameworks) | Desarrollo Web en Entorno Servidor (RA8) | Tema 7 · Frameworks empresariales, ORM y automatización de pruebas | 🛠️ En preparación |
+| [`03-Servidor-Frameworks`](03-Servidor-Frameworks) | Desarrollo Web en Entorno Servidor (RA8) | Tema 7 · Frameworks empresariales, ORM y automatización de pruebas | ✅ Lista |
 
 ## Qué hay en cada carpeta
 
