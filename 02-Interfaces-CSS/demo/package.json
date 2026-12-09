@@ -1,0 +1,16 @@
+{
+  "name": "demo-css-avanzado",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo del Tema 2 de Diseño de Interfaces: especificidad, @layer, Sass y auditoría de CSS",
+  "scripts": {
+    "sass": "sass scss/main.scss css/main.css --no-source-map",
+    "sass:antiguo": "sass scss/antiguo.scss --no-source-map",
+    "lint:ia": "stylelint css/css-ia.css",
+    "lint:limpio": "stylelint css/css-limpio.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "stylelint": "^16.0.0"
+  }
+}

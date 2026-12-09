@@ -1,0 +1,26 @@
+// Recetas reutilizables, con parámetros.
+@use "sass:color";
+@use "variables" as v;
+
+// Media query de tablet: se escribe una vez y se usa donde haga falta
+@mixin tablet {
+  @media (min-width: v.$tablet) {
+    @content;
+  }
+}
+
+// Un botón de cualquier color, con su hover más oscuro
+@mixin boton($color) {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: v.$radio;
+  background: $color;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: color.scale($color, $lightness: -20%);
+  }
+}

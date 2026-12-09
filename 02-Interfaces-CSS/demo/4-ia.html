@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 · CSS de la IA</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="lab-cabecera">
+    <h1>Lab 4 · <span>CSS de la IA: ¿se ve igual? ¿está igual de bien?</span></h1>
+    <nav class="lab-nav" aria-label="Laboratorios">
+      <a href="index.html">Inicio</a>
+      <a href="1-especificidad.html">1 · Especificidad</a>
+      <a href="2-capas.html">2 · @layer</a>
+      <a href="3-sass.html">3 · Sass</a>
+      <a href="4-ia.html" aria-current="page">4 · CSS de la IA</a>
+    </nav>
+  </header>
+  <main class="lab-main">
+    <p class="lab-intro">Las dos tarjetas se ven prácticamente iguales. La de la izquierda usa el CSS típico que genera una IA; la de la derecha, el mismo diseño revisado. Para saber cuál está bien hecho, se lo preguntamos a <strong>Stylelint</strong>.</p>
+    <div class="lab-rejilla">
+      <section class="lab-panel" aria-labelledby="t-ia">
+        <h2 id="t-ia">CSS de la IA · <code>css/css-ia.css</code></h2>
+        <iframe class="lab-marco" src="ejemplos/ia.html" title="Tarjeta con el CSS de la IA"></iframe>
+<pre class="lab-codigo"><span class="s">#app div.container .card h2</span> {
+  color: #333 <span class="a">!important</span>;
+}
+<span class="s">.btn</span>  { background: #663399 <span class="a">!important</span>; }
+<span class="s">.btn2</span> { background: #663399 <span class="a">!important</span>; }
+<span class="s">.btn</span>  { border-radius: 8px; }  <span class="c">/* repetido */</span></pre>
+<pre class="lab-codigo"><span class="c">PS&gt;</span> npx stylelint css/css-ia.css
+<span class="a">✖ 13 problems (13 errors, 0 warnings)</span>
+  selector-max-id ............... 3
+  selector-max-specificity ...... 3
+  selector-max-compound-selectors 2
+  declaration-no-important ...... 3
+  no-duplicate-selectors ........ 2</pre>
+      </section>
+      <section class="lab-panel" aria-labelledby="t-limpio">
+        <h2 id="t-limpio">CSS revisado · <code>css/css-limpio.css</code></h2>
+        <iframe class="lab-marco" src="ejemplos/limpio.html" title="Tarjeta con el CSS revisado"></iframe>
+<pre class="lab-codigo"><span class="a">@layer</span> tokens, componentes;
+
+<span class="a">@layer</span> componentes {
+  <span class="s">.card__titulo</span> { color: var(--texto); }
+  <span class="s">.btn</span> { background: var(--primario); }
+}</pre>
+<pre class="lab-codigo"><span class="c">PS&gt;</span> npx stylelint css/css-limpio.css
+<span class="s">(sin salida: 0 problemas)</span></pre>
+      </section>
+    </div>
+    <p class="lab-pista">Las normas de Stylelint están en <code>.stylelintrc.json</code>: sin !important, sin IDs, como mucho 3 selectores encadenados y especificidad máxima 0-3-0.</p>
+  </main>
+</body>
+</html>

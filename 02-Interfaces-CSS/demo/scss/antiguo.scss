@@ -1,0 +1,7 @@
+// La forma ANTIGUA de Sass, la que a veces sigue dando la IA.
+// Al compilarlo, Dart Sass avisa de que @import desaparecerá en Dart Sass 3.0.
+@import "abstractos/variables";
+
+.viejo {
+  color: $primario;
+}

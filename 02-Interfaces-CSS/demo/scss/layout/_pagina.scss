@@ -1,0 +1,20 @@
+@use "../abstractos" as a;
+
+// En móvil: una columna. A partir de tablet: menú lateral + contenido.
+.pagina {
+  display: grid;
+  gap: a.$espacio;
+  width: 100%;
+
+  @include a.tablet {
+    grid-template-columns: 180px 1fr;
+  }
+
+  &__lateral {
+    padding: a.$espacio;
+    border-radius: a.$radio;
+    background: a.$primario;
+    color: #fff;
+    font-weight: 700;
+  }
+}

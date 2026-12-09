@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "declaration-no-important": true,
+    "selector-max-id": 0,
+    "selector-max-specificity": "0,3,0",
+    "selector-max-compound-selectors": 3,
+    "no-duplicate-selectors": true,
+    "declaration-block-no-duplicate-properties": true
+  }
+}

@@ -1,0 +1,10 @@
+@use "../abstractos" as a;
+
+.btn {
+  @include a.boton(a.$primario);
+
+  // Modificador BEM: .btn--peligro
+  &--peligro {
+    @include a.boton(a.$peligro);
+  }
+}

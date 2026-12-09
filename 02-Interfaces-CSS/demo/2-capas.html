@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2 · @layer</title>
+  <link rel="stylesheet" href="lab.css">
+  <!-- Solo una de las dos hojas está activa: el interruptor cambia cuál -->
+  <link rel="stylesheet" href="css/sin-capas.css" id="hoja-sin">
+  <link rel="stylesheet" href="css/con-capas.css" id="hoja-con" disabled>
+</head>
+<body>
+  <header class="lab-cabecera">
+    <h1>Lab 2 · <span>@layer contra librerías y la IA</span></h1>
+    <nav class="lab-nav" aria-label="Laboratorios">
+      <a href="index.html">Inicio</a>
+      <a href="1-especificidad.html">1 · Especificidad</a>
+      <a href="2-capas.html" aria-current="page">2 · @layer</a>
+      <a href="3-sass.html">3 · Sass</a>
+      <a href="4-ia.html">4 · CSS de la IA</a>
+    </nav>
+  </header>
+  <main class="lab-main">
+    <p class="lab-intro">Cargamos tres hojas: una librería externa, un fragmento que nos dio la IA y nuestro propio CSS. Nuestro diseño dice que el título es <strong>morado y grande</strong>. ¿Sale así?</p>
+    <div class="lab-interruptor" role="group" aria-label="Modo de carga del CSS">
+      <button type="button" id="modo-sin" aria-pressed="true">Sin capas</button>
+      <button type="button" id="modo-con" aria-pressed="false">Con @layer</button>
+    </div>
+    <div class="lab-rejilla">
+      <section class="lab-panel" aria-labelledby="t-css">
+        <h2 id="t-css">El CSS que se carga</h2>
+<pre class="lab-codigo" id="codigo-sin"><span class="c">/* sin-capas.css */</span>
+<span class="a">@import</span> url("libreria.css");     <span class="c">/* 0-2-0 */</span>
+<span class="a">@import</span> url("fragmento-ia.css"); <span class="c">/* 0-2-2 */</span>
+<span class="a">@import</span> url("mio.css");          <span class="c">/* 0-1-0 */</span>
+
+<span class="c">/* Gana el selector más específico */</span></pre>
+<pre class="lab-codigo" id="codigo-con" hidden><span class="c">/* con-capas.css */</span>
+<span class="a">@layer</span> libreria, ia, mio; <span class="c">/* de menos a más prioridad */</span>
+
+<span class="a">@import</span> url("libreria.css") <span class="a">layer</span>(libreria);
+<span class="a">@import</span> url("fragmento-ia.css") <span class="a">layer</span>(ia);
+<span class="a">@import</span> url("mio.css") <span class="a">layer</span>(mio);</pre>
+        <p class="lab-pista">En DevTools, el panel Styles enseña a qué capa pertenece cada regla (<code>@layer mio</code>, <code>@layer ia</code>…).</p>
+      </section>
+      <section class="lab-panel" aria-labelledby="t-res">
+        <h2 id="t-res">El resultado</h2>
+        <div class="lab-escenario">
+          <div class="card">
+            <h3 class="card-title">Mi tarjeta</h3>
+            <p>Este título debería salir morado y grande, que es lo que dice <em>mi</em> CSS.</p>
+          </div>
+        </div>
+        <p class="lab-resultado" id="resultado" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const hojaSin = document.getElementById('hoja-sin');
+    const hojaCon = document.getElementById('hoja-con');
+    const botonSin = document.getElementById('modo-sin');
+    const botonCon = document.getElementById('modo-con');
+    const titulo = document.querySelector('.card-title');
+    const resultado = document.getElementById('resultado');
+    const ganadores = {
+      'rgb(107, 114, 128)': 'Gana la <strong>librería</strong> (gris): su selector es más fuerte que el tuyo.',
+      'rgb(234, 88, 12)': 'Gana el <strong>fragmento de la IA</strong> (naranja): <code>div.card h3.card-title</code> tiene 0-2-2, más que nadie. Tu <code>.card-title</code> (0-1-0) pierde.',
+      'rgb(102, 51, 153)': 'Gana <strong>tu CSS</strong> (morado): tu capa <code>mio</code> es la última, así que manda aunque su selector sea el más débil. Y sin un solo !important.',
+    };
+
+    function poner(conCapas) {
+      hojaSin.disabled = conCapas;
+      hojaCon.disabled = !conCapas;
+      botonSin.setAttribute('aria-pressed', String(!conCapas));
+      botonCon.setAttribute('aria-pressed', String(conCapas));
+      document.getElementById('codigo-sin').hidden = conCapas;
+      document.getElementById('codigo-con').hidden = !conCapas;
+      mostrar(60);
+    }
+
+    // La hoja con @import tarda un momento en cargar: se reintenta hasta reconocer el color
+    function mostrar(intentos) {
+      const texto = ganadores[getComputedStyle(titulo).color];
+      if (texto || intentos === 0) {
+        resultado.innerHTML = texto || 'No se han podido cargar los estilos.';
+      } else {
+        resultado.textContent = 'Cargando estilos…';
+        setTimeout(() => mostrar(intentos - 1), 50);
+      }
+    }
+
+    botonSin.addEventListener('click', () => poner(false));
+    botonCon.addEventListener('click', () => poner(true));
+    window.addEventListener('load', () => poner(new URLSearchParams(location.search).has('capas')));
+  </script>
+</body>
+</html>

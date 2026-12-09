@@ -1,0 +1,14 @@
+/* Tu diseño: el título tiene que ser morado y grande.
+   Especificidad 0-1-0: la más débil de las tres */
+.card {
+  padding: 1.5rem;
+  border: 2px solid #663399;
+  border-radius: 16px;
+}
+
+.card-title {
+  margin: 0 0 0.5rem;
+  color: #663399;
+  font-family: system-ui, sans-serif;
+  font-size: 2rem;
+}

@@ -1,0 +1,6 @@
+/* Lo que pegaste de una IA para "arreglar" el título.
+   Especificidad 0-2-2: más fuerte que la librería y que tu CSS */
+div.card h3.card-title {
+  color: #ea580c;
+  font-size: 1.15rem;
+}

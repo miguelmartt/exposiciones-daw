@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 · Sass</title>
+  <link rel="stylesheet" href="lab.css">
+  <!-- CSS generado por Dart Sass a partir de scss/main.scss -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="lab-cabecera">
+    <h1>Lab 3 · <span>Sass: variables, mixins y módulos</span></h1>
+    <nav class="lab-nav" aria-label="Laboratorios">
+      <a href="index.html">Inicio</a>
+      <a href="1-especificidad.html">1 · Especificidad</a>
+      <a href="2-capas.html">2 · @layer</a>
+      <a href="3-sass.html" aria-current="page">3 · Sass</a>
+      <a href="4-ia.html">4 · CSS de la IA</a>
+    </nav>
+  </header>
+  <main class="lab-main">
+    <p class="lab-intro">Todo lo de la derecha sale de <code>css/main.css</code>, que lo genera Dart Sass a partir de la carpeta <code>scss/</code>. Cambia una variable, vuelve a compilar y pulsa F5.</p>
+    <div class="lab-rejilla">
+      <section class="lab-panel" aria-labelledby="t-scss">
+        <h2 id="t-scss">El código Sass</h2>
+<pre class="lab-codigo">scss/
+├─ abstractos/
+│  ├─ _variables.scss  <span class="c">// $primario, $radio…</span>
+│  ├─ _mixins.scss     <span class="c">// tablet, boton($color)</span>
+│  └─ _index.scss      <span class="c">// @forward de los dos</span>
+├─ componentes/
+│  ├─ _botones.scss    <span class="c">// @use "../abstractos" as a</span>
+│  └─ _tarjetas.scss
+├─ layout/_pagina.scss
+└─ main.scss           <span class="c">// @use de todo</span></pre>
+<pre class="lab-codigo"><span class="c">// componentes/_botones.scss</span>
+<span class="a">@use</span> "../abstractos" as a;
+
+<span class="s">.btn</span> {
+  <span class="a">@include</span> a.boton(a.$primario);
+  <span class="s">&amp;--peligro</span> { <span class="a">@include</span> a.boton(a.$peligro); }
+}</pre>
+        <p class="lab-pista">Compilar: <code>npx sass scss/main.scss css/main.css --no-source-map</code></p>
+      </section>
+      <section class="lab-panel" aria-labelledby="t-res">
+        <h2 id="t-res">El resultado</h2>
+        <div class="lab-escenario">
+          <div class="pagina">
+            <aside class="pagina__lateral">Menú lateral</aside>
+            <div class="tarjeta">
+              <h3 class="tarjeta__titulo">Tarjeta con Sass</h3>
+              <p>El color, el radio de las esquinas y los espacios salen de las variables.</p>
+              <div class="tarjeta__acciones">
+                <button class="btn" type="button">Guardar</button>
+                <button class="btn btn--peligro" type="button">Borrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="lab-pista">Haz la ventana estrecha: el menú se pone encima del contenido. Es el mixin <code>tablet</code>.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

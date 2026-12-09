@@ -1,0 +1,4 @@
+// El recepcionista: reúne variables y mixins en una sola puerta de entrada.
+// Así los demás archivos solo escriben: @use "../abstractos" as a;
+@forward "variables";
+@forward "mixins";

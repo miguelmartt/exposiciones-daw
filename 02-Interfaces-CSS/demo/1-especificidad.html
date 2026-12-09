@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1 · Especificidad</title>
+  <link rel="stylesheet" href="lab.css">
+  <!-- Las tres reglas que se pelean. Van sin capa, así que compiten por especificidad.
+       El orden es a propósito: la que gana NO es la última. -->
+  <style id="regla-id">#enviar { background: #16a34a; }</style>
+  <style id="regla-clase">.btn { background: #2563eb; }</style>
+  <style id="regla-etiqueta">button.btn { background: #dc2626; }</style>
+</head>
+<body>
+  <header class="lab-cabecera">
+    <h1>Lab 1 · <span>Especificidad</span></h1>
+    <nav class="lab-nav" aria-label="Laboratorios">
+      <a href="index.html">Inicio</a>
+      <a href="1-especificidad.html" aria-current="page">1 · Especificidad</a>
+      <a href="2-capas.html">2 · @layer</a>
+      <a href="3-sass.html">3 · Sass</a>
+      <a href="4-ia.html">4 · CSS de la IA</a>
+    </nav>
+  </header>
+  <main class="lab-main">
+    <p class="lab-intro">Tres reglas quieren pintar el mismo botón. ¿De qué color sale? Activa y desactiva reglas, y abre las DevTools (F12 → Elements → Styles) para ver las que pierden <s>tachadas</s>.</p>
+    <div class="lab-rejilla">
+      <section class="lab-panel" aria-labelledby="t-reglas">
+        <h2 id="t-reglas">Las reglas, en este orden en el CSS</h2>
+        <label class="lab-regla"><input type="checkbox" data-regla="regla-id" checked> <span class="lab-muestra" style="background:#16a34a"></span> #enviar { background: verde; } <span class="lab-pastilla">1-0-0</span></label>
+        <label class="lab-regla"><input type="checkbox" data-regla="regla-clase" checked> <span class="lab-muestra" style="background:#2563eb"></span> .btn { background: azul; } <span class="lab-pastilla">0-1-0</span></label>
+        <label class="lab-regla"><input type="checkbox" data-regla="regla-etiqueta" checked> <span class="lab-muestra" style="background:#dc2626"></span> button.btn { background: rojo; } <span class="lab-pastilla">0-1-1</span></label>
+        <label class="lab-regla"><input type="checkbox" id="importante"> Añadir <b>!important</b> a la regla .btn</label>
+        <p class="lab-pista">El botón es <code>&lt;button id="enviar" class="btn"&gt;</code>. Las pastillas moradas son la especificidad A-B-C: IDs, clases y etiquetas.</p>
+      </section>
+      <section class="lab-panel" aria-labelledby="t-resultado">
+        <h2 id="t-resultado">El resultado</h2>
+        <div class="lab-escenario">
+          <button id="enviar" class="btn" type="button">Enviar</button>
+        </div>
+        <button class="lab-boton" id="revelar" type="button">Revelar quién gana</button>
+        <p class="lab-resultado" id="resultado" aria-live="polite" hidden></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const boton = document.getElementById('enviar');
+    const resultado = document.getElementById('resultado');
+    const importante = document.getElementById('importante');
+    const reglaClase = document.getElementById('regla-clase');
+    const casillas = [...document.querySelectorAll('input[data-regla]')];
+    const colores = {
+      'rgb(22, 163, 74)': { nombre: 'verde', selector: '#enviar', espec: '1-0-0' },
+      'rgb(37, 99, 235)': { nombre: 'azul', selector: '.btn', espec: '0-1-0' },
+      'rgb(220, 38, 38)': { nombre: 'rojo', selector: 'button.btn', espec: '0-1-1' },
+    };
+    let revelado = new URLSearchParams(location.search).has('revelar');
+
+    function aplicarCasillas() {
+      casillas.forEach((c) => { document.getElementById(c.dataset.regla).disabled = !c.checked; });
+    }
+
+    function explicar() {
+      const ganador = colores[getComputedStyle(boton).backgroundColor];
+      if (!ganador) return 'No hay ninguna regla activa: se ve el estilo por defecto del navegador.';
+      if (ganador.nombre === 'azul' && importante.checked) {
+        return 'Gana el <strong>azul</strong> porque .btn lleva <strong>!important</strong> y se salta la especificidad. Funciona… hasta que alguien escriba otro !important más fuerte.';
+      }
+      return `Gana el <strong>${ganador.nombre}</strong>: ${ganador.selector} tiene especificidad <strong>${ganador.espec}</strong>, la más alta de las reglas activas. El orden solo desempata si la especificidad es igual.`;
+    }
+
+    function actualizar() {
+      if (!revelado) return;
+      resultado.hidden = false;
+      resultado.innerHTML = explicar();
+    }
+
+    casillas.forEach((c) => c.addEventListener('change', () => { aplicarCasillas(); actualizar(); }));
+
+    importante.addEventListener('change', () => {
+      reglaClase.textContent = importante.checked
+        ? '.btn { background: #2563eb !important; }'
+        : '.btn { background: #2563eb; }';
+      aplicarCasillas();
+      actualizar();
+    });
+
+    document.getElementById('revelar').addEventListener('click', () => { revelado = true; actualizar(); });
+
+    if (new URLSearchParams(location.search).has('importante')) {
+      importante.checked = true;
+      importante.dispatchEvent(new Event('change'));
+    }
+    actualizar();
+  </script>
+</body>
+</html>

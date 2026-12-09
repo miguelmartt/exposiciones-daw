@@ -1,0 +1,63 @@
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 12px;
+  background: #663399;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover {
+  background: rgb(32%, 16%, 48%);
+}
+.btn--peligro {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 12px;
+  background: #dc2626;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn--peligro:hover {
+  background: rgb(69.6993464052%, 11.2418300654%, 11.2418300654%);
+}
+
+.tarjeta {
+  padding: 1.5rem;
+  border: 2px solid #663399;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c1230;
+}
+.tarjeta__titulo {
+  margin: 0 0 0.5rem;
+  color: #663399;
+  font-size: 1.6rem;
+}
+.tarjeta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pagina {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .pagina {
+    grid-template-columns: 180px 1fr;
+  }
+}
+.pagina__lateral {
+  padding: 1rem;
+  border-radius: 12px;
+  background: #663399;
+  color: #fff;
+  font-weight: 700;
+}

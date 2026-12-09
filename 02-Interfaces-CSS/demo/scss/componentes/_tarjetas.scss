@@ -1,0 +1,22 @@
+@use "../abstractos" as a;
+
+.tarjeta {
+  padding: a.$espacio * 1.5;
+  border: 2px solid a.$primario;
+  border-radius: a.$radio;
+  background: #fff;
+  color: a.$texto;
+
+  &__titulo {
+    margin: 0 0 a.$espacio * 0.5;
+    color: a.$primario;
+    font-size: 1.6rem;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: a.$espacio * 0.75;
+    margin-top: a.$espacio;
+  }
+}

@@ -1,0 +1,42 @@
+/* CSS "estilo IA": funciona y se ve bien, pero es una bomba de relojería */
+#app div.container .card {
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.1);
+  font-family: system-ui, sans-serif;
+}
+
+#app div.container .card h2 {
+  margin: 0 0 8px;
+  color: #333 !important;
+  font-size: 22px;
+}
+
+#app div.container .card p {
+  color: #555;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: 0;
+  background: #663399 !important;
+  color: white;
+  font-weight: 700;
+}
+
+.btn2 {
+  padding: 10px 20px;
+  border: 0;
+  background: #663399 !important;
+  color: white;
+  font-weight: 700;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.btn2 {
+  border-radius: 8px;
+}

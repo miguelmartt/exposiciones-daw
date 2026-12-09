@@ -1,0 +1,6 @@
+/* CON capas: manda la última capa, da igual la especificidad */
+@layer libreria, ia, mio; /* de menos a más prioridad */
+
+@import url("libreria.css") layer(libreria);
+@import url("fragmento-ia.css") layer(ia);
+@import url("mio.css") layer(mio);
