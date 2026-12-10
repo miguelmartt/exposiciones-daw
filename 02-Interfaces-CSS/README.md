@@ -6,7 +6,6 @@
 |---|---|
 | Presentación (21 diapositivas, ~25 min, con notas del orador) | [`presentacion/`](presentacion) |
 | Demo: 4 laboratorios que se abren con doble clic (~20 min) | [`demo/index.html`](demo/index.html) |
-| Guion paso a paso de la demo | [`GUION_DEMO.md`](GUION_DEMO.md) |
 
 ## Los laboratorios
 
@@ -15,4 +14,4 @@
 3. **Sass:** variables, mixins y módulos con `@use` y `@forward`, compilados con Dart Sass.
 4. **CSS de la IA:** dos tarjetas iguales; Stylelint encuentra 13 problemas en una y 0 en la otra.
 
-Antes de clase: `powershell -ExecutionPolicy Bypass -File .\demo\preparar.ps1` (instala Sass y Stylelint).
+En la carpeta `demo`: `preparar.ps1` instala Sass y Stylelint (necesita Node.js) y `demo.ps1` ejecuta la demo paso a paso.
